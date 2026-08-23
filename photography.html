@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>攝影集｜到底想怎樣 影像工作室</title>
+<meta name="description" content="到底想怎樣影像工作室的攝影作品集，記錄街頭人文與日常光影。">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="到底想怎樣 影像工作室">
+<meta property="og:title" content="攝影集｜到底想怎樣 影像工作室">
+<meta property="og:description" content="到底想怎樣影像工作室的攝影作品集，記錄街頭人文與日常光影。">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="攝影集｜到底想怎樣 影像工作室">
+<meta name="twitter:description" content="到底想怎樣影像工作室的攝影作品集，記錄街頭人文與日常光影。">
+<meta name="twitter:image" content="og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Big+Shoulders+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --bg: #0a0a0b;
+    --bg-elevated: #141416;
+    --bg-backdrop: #050506;
+    --ink: #f1efe9;
+    --ink-dim: #918f89;
+    --crimson: #c94060;
+    --crimson-dim: #7a2536;
+    --line: rgba(241,239,233,0.14);
+    --line-strong: rgba(241,239,233,0.28);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html,body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    height:100%;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--crimson); color:#0a0a0b; }
+  a{ color:inherit; text-decoration:none; }
+  :focus-visible{ outline:2px solid var(--crimson); outline-offset:3px; }
+
+  /* ================= page backdrop / device frame ================= */
+  .page-backdrop{
+    min-height:100svh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  html[data-framed="true"] .page-backdrop{
+    padding:48px 20px;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,64,96,0.07), transparent 70%),
+      var(--bg-backdrop);
+  }
+  html[data-framed="true"] .stage{
+    width:390px;
+    max-width:100%;
+    height:844px;
+    max-height:88svh;
+    border-radius:40px;
+    border:1px solid var(--line-strong);
+    box-shadow:
+      0 40px 90px rgba(0,0,0,0.6),
+      0 0 0 6px var(--bg-backdrop),
+      0 0 0 7px rgba(241,239,233,0.07);
+    overflow-y:auto;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .stage{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    isolation:isolate;
+    width:100%;
+  }
+
+  #grain{
+    position:fixed; inset:0; width:100%; height:100%;
+    opacity:0.05; pointer-events:none; z-index:1; mix-blend-mode:overlay;
+  }
+  .wash{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,64,96,0.12), transparent 62%),
+      linear-gradient(180deg, #0a0a0b 0%, #0d0d0e 55%, #0a0a0b 100%);
+  }
+  .texture{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background: repeating-linear-gradient(115deg, rgba(241,239,233,0.045) 0px, rgba(241,239,233,0.045) 1px, transparent 1px, transparent 7px);
+    mix-blend-mode:overlay; opacity:0.55;
+  }
+
+  /* ---- top nav bar ---- */
+  .letterbox{
+    position:relative; z-index:2;
+    height:clamp(52px, 9vh, 76px);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 clamp(24px, 4vw, 52px);
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:15px; letter-spacing:0.16em;
+    color:var(--ink);
+    border-bottom:1px solid var(--line);
+    flex-shrink:0;
+  }
+  .brand-mark{ display:flex; align-items:center; gap:10px; color:var(--ink); }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--crimson);
+    box-shadow:0 0 8px 1px rgba(201,64,96,0.6);
+    flex-shrink:0;
+  }
+
+  .nav-right{ display:flex; align-items:center; gap:clamp(14px,2vw,22px); }
+
+  .nav-menu{ display:flex; align-items:center; gap:clamp(22px,3vw,44px); }
+  .nav-link{ color:var(--ink-dim); transition:color 0.2s ease; }
+  .nav-link:hover{ color:var(--ink); }
+  .nav-link.active{ color:var(--crimson); }
+
+  .nav-toggle{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:30px; height:30px; background:none; border:none; padding:0;
+    cursor:pointer; flex-shrink:0;
+  }
+  .nav-toggle span{
+    display:block; width:100%; height:1.5px; background:var(--ink);
+    transition:transform 0.3s ease, opacity 0.3s ease;
+  }
+  .nav-toggle.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2){ opacity:0; }
+  .nav-toggle.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+  html[data-view="mobile"] .nav-menu{ display:none; }
+  html[data-view="mobile"] .nav-toggle{ display:flex; }
+  html[data-view="mobile"] .letterbox{
+    height:clamp(48px, 8vh, 64px); font-size:13px; letter-spacing:0.12em; padding:0 22px;
+  }
+  html[data-view="mobile"] .dot{ width:6px; height:6px; }
+
+  .mobile-menu{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(10,10,11,0.98);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px;
+    text-align:center;
+    opacity:0; visibility:hidden; transform:translateY(-6px);
+    transition:opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+  .mobile-menu.open{ opacity:1; visibility:visible; transform:translateY(0); }
+  .mobile-link{
+    font-family:'Noto Sans TC', sans-serif; font-size:22px; font-weight:400;
+    letter-spacing:0.04em; color:var(--ink); transition:color 0.2s ease;
+  }
+  .mobile-link:hover{ color:var(--crimson); }
+  .mobile-link.active{ color:var(--crimson); }
+  html[data-framed="true"] .mobile-menu{ position:absolute; }
+  #stage.menu-open{ overflow:hidden; }
+
+  /* ---- page content shell ---- */
+  .frame{
+    position:relative; z-index:2; flex:1;
+    display:flex; flex-direction:column;
+  }
+  .page-main{
+    width:100%;
+    max-width:960px;
+    margin:0 auto;
+    padding:clamp(48px,7vw,88px) clamp(22px,4vw,48px) clamp(70px,9vw,110px);
+  }
+  .page-eyebrow{
+    display:block;
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:12px; letter-spacing:0.3em; color:var(--crimson);
+    text-align:center;
+  }
+  .page-title{
+    font-family:'Noto Sans TC', sans-serif; font-weight:500;
+    font-size:clamp(26px,4vw,38px); letter-spacing:0.06em;
+    text-align:center; margin-top:10px;
+  }
+  .page-lead{
+    max-width:46ch; margin:clamp(20px,3vw,28px) auto 0;
+    text-align:center; font-weight:300; line-height:1.9; opacity:0.86;
+    font-size:clamp(14px,1.6vw,16px);
+  }
+
+  /* ---- footer ---- */
+  .site-footer{
+    position:relative; z-index:2;
+    border-top:1px solid var(--line);
+    padding:clamp(28px,4vw,40px) clamp(24px,4vw,52px);
+    display:flex; flex-wrap:wrap; gap:14px;
+    align-items:center; justify-content:space-between;
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:11.5px; letter-spacing:0.08em; color:var(--ink-dim);
+  }
+  .site-footer a{ color:var(--ink-dim); transition:color .2s ease; }
+  .site-footer a:hover{ color:var(--crimson); }
+  .footer-links{ display:flex; gap:20px; flex-wrap:wrap; }
+
+  /* ---- shared: buttons ---- */
+  .btn-primary{
+    font-family:'Noto Sans TC', sans-serif; font-size:15px; font-weight:500;
+    color:#0a0a0b; background:var(--crimson); padding:15px 30px; border-radius:2px;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform 0.25s ease, background 0.25s ease; white-space:nowrap;
+  }
+  .btn-primary:hover{ background:#dd5b7c; transform:translateX(2px); }
+  .btn-secondary{
+    font-size:15px; font-weight:400; color:var(--ink-dim); padding:15px 4px;
+    border-bottom:1px solid var(--line-strong);
+    transition:color 0.25s ease, border-color 0.25s ease;
+  }
+  .btn-secondary:hover{ color:var(--ink); border-color:var(--crimson); }
+
+  @media (max-width:640px){ }
+
+
+  .filter-bar{
+    display:flex; justify-content:center; flex-wrap:wrap; gap:10px;
+    margin-top:clamp(28px,4vw,40px);
+  }
+  .filter-tag{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:12.5px; letter-spacing:0.1em;
+    padding:9px 18px; border-radius:999px;
+    border:1px solid var(--line-strong);
+    color:var(--ink-dim);
+    background:transparent;
+    cursor:pointer;
+    transition:color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .filter-tag:hover{ color:var(--ink); border-color:var(--ink-dim); }
+  .filter-tag.active{ color:#0a0a0b; background:var(--crimson); border-color:var(--crimson); }
+
+  html[data-view="desktop"] .page-main{
+    max-width:1680px;
+  }
+  .photo-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:clamp(10px,1.6vw,18px);
+    margin-top:clamp(40px,5.6vw,58px);
+  }
+  html[data-view="desktop"] .photo-grid{
+    grid-template-columns:repeat(5, 1fr);
+  }
+  .photo-item{
+    position:relative;
+    aspect-ratio:1/1;
+    border-radius:2px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--bg-elevated);
+    cursor:pointer;
+  }
+  .photo-item[hidden]{ display:none; }
+  .photo-item img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    -webkit-user-drag:none;
+    user-select:none;
+    pointer-events:none;
+  }
+  .photo-cap{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:12px 14px;
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:11px; letter-spacing:0.08em; color:var(--ink-dim);
+    background:linear-gradient(0deg, rgba(10,10,11,0.65), transparent);
+  }
+  .empty-state{
+    grid-column:1 / -1;
+    text-align:center;
+    padding:60px 20px;
+    font-size:14.5px;
+    color:var(--ink-dim);
+    font-weight:300;
+    display:none;
+  }
+  .empty-state.show{ display:block; }
+
+  /* ---- lightbox ---- */
+  .lightbox{
+    position:fixed; inset:0; z-index:300;
+    background:rgba(5,5,6,0.96);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden;
+    transition:opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .lightbox.open{ opacity:1; visibility:visible; }
+  .lightbox img{
+    max-width:88vw; max-height:82vh;
+    object-fit:contain;
+    border-radius:2px;
+    -webkit-user-drag:none;
+    user-select:none;
+    pointer-events:none;
+  }
+  .lightbox-close,
+  .lightbox-prev,
+  .lightbox-next{
+    position:absolute;
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1px solid var(--line-strong);
+    background:rgba(20,20,22,0.7);
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .lightbox-close:hover,
+  .lightbox-prev:hover,
+  .lightbox-next:hover{
+    border-color:var(--crimson);
+    background:rgba(201,64,96,0.22);
+  }
+  .lightbox-close{ top:20px; right:20px; }
+  .lightbox-prev{ left:20px; top:50%; transform:translateY(-50%); }
+  .lightbox-next{ right:20px; top:50%; transform:translateY(-50%); }
+  .lightbox-count{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:12px; letter-spacing:0.1em; color:var(--ink-dim);
+  }
+  @media (max-width:640px){
+    .lightbox-prev, .lightbox-next{ width:38px; height:38px; }
+    .lightbox-close{ width:38px; height:38px; top:12px; right:12px; }
+    .lightbox-prev{ left:8px; }
+    .lightbox-next{ right:8px; }
+  }
+  html[data-framed="true"] .lightbox{ position:absolute; }
+
+</style>
+</head>
+<body>
+
+<canvas id="grain"></canvas>
+<div class="wash"></div>
+<div class="texture"></div>
+
+<div class="page-backdrop">
+<div class="stage" id="stage">
+
+  <div class="letterbox">
+    <a href="index.html" class="brand-mark"><span class="dot"></span>到底想怎樣 影像工作室</a>
+
+    <div class="nav-right">
+      <nav class="nav-menu" aria-label="主要導覽">
+        <a href="index.html" class="nav-link">首頁</a>
+      <a href="work.html" class="nav-link">影音作品</a>
+      <a href="photography.html" class="nav-link active">攝影集</a>
+      <a href="about.html" class="nav-link">關於我們</a>
+      <a href="contact.html" class="nav-link">合作聯絡</a>
+      </nav>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-link">首頁</a>
+      <a href="work.html" class="mobile-link">影音作品</a>
+      <a href="photography.html" class="mobile-link active">攝影集</a>
+      <a href="about.html" class="mobile-link">關於我們</a>
+      <a href="contact.html" class="mobile-link">合作聯絡</a>
+  </div>
+
+  <div class="frame">
+    <div class="page-main">
+      <span class="page-eyebrow">PHOTOGRAPHY</span>
+      <h1 class="page-title">攝影集</h1>
+
+      <div class="filter-bar">
+      <button type="button" class="filter-tag active" data-filter="all">全部</button>
+      <button type="button" class="filter-tag" data-filter="street">街頭人文</button>
+      <button type="button" class="filter-tag" data-filter="product">商業產品</button>
+      <button type="button" class="filter-tag" data-filter="portrait">人像時尚</button>
+      <button type="button" class="filter-tag" data-filter="space">空間景觀</button>
+      <button type="button" class="filter-tag" data-filter="event">活動紀錄</button>
+      </div>
+
+      <div class="photo-grid" id="photoGrid">
+      <div class="photo-item" data-category="street"><img src="photos/street-001.jpg" loading="lazy" alt="街頭人文攝影 1"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-002.jpg" loading="lazy" alt="街頭人文攝影 2"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-003.jpg" loading="lazy" alt="街頭人文攝影 3"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-004.jpg" loading="lazy" alt="街頭人文攝影 4"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-005.jpg" loading="lazy" alt="街頭人文攝影 5"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-006.jpg" loading="lazy" alt="街頭人文攝影 6"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-007.jpg" loading="lazy" alt="街頭人文攝影 7"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-008.jpg" loading="lazy" alt="街頭人文攝影 8"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-009.jpg" loading="lazy" alt="街頭人文攝影 9"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-010.jpg" loading="lazy" alt="街頭人文攝影 10"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-011.jpg" loading="lazy" alt="街頭人文攝影 11"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-012.jpg" loading="lazy" alt="街頭人文攝影 12"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-013.jpg" loading="lazy" alt="街頭人文攝影 13"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-014.jpg" loading="lazy" alt="街頭人文攝影 14"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-015.jpg" loading="lazy" alt="街頭人文攝影 15"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-016.jpg" loading="lazy" alt="街頭人文攝影 16"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-017.jpg" loading="lazy" alt="街頭人文攝影 17"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-018.jpg" loading="lazy" alt="街頭人文攝影 18"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-019.jpg" loading="lazy" alt="街頭人文攝影 19"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-020.jpg" loading="lazy" alt="街頭人文攝影 20"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-021.jpg" loading="lazy" alt="街頭人文攝影 21"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-022.jpg" loading="lazy" alt="街頭人文攝影 22"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-023.jpg" loading="lazy" alt="街頭人文攝影 23"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-024.jpg" loading="lazy" alt="街頭人文攝影 24"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-025.jpg" loading="lazy" alt="街頭人文攝影 25"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-026.jpg" loading="lazy" alt="街頭人文攝影 26"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-027.jpg" loading="lazy" alt="街頭人文攝影 27"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-028.jpg" loading="lazy" alt="街頭人文攝影 28"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-029.jpg" loading="lazy" alt="街頭人文攝影 29"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-030.jpg" loading="lazy" alt="街頭人文攝影 30"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-031.jpg" loading="lazy" alt="街頭人文攝影 31"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-032.jpg" loading="lazy" alt="街頭人文攝影 32"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-033.jpg" loading="lazy" alt="街頭人文攝影 33"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-034.jpg" loading="lazy" alt="街頭人文攝影 34"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-035.jpg" loading="lazy" alt="街頭人文攝影 35"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-036.jpg" loading="lazy" alt="街頭人文攝影 36"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-037.jpg" loading="lazy" alt="街頭人文攝影 37"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-038.jpg" loading="lazy" alt="街頭人文攝影 38"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-039.jpg" loading="lazy" alt="街頭人文攝影 39"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-040.jpg" loading="lazy" alt="街頭人文攝影 40"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-041.jpg" loading="lazy" alt="街頭人文攝影 41"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-042.jpg" loading="lazy" alt="街頭人文攝影 42"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-043.jpg" loading="lazy" alt="街頭人文攝影 43"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-044.jpg" loading="lazy" alt="街頭人文攝影 44"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-045.jpg" loading="lazy" alt="街頭人文攝影 45"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-046.jpg" loading="lazy" alt="街頭人文攝影 46"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-047.jpg" loading="lazy" alt="街頭人文攝影 47"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-048.jpg" loading="lazy" alt="街頭人文攝影 48"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-049.jpg" loading="lazy" alt="街頭人文攝影 49"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-050.jpg" loading="lazy" alt="街頭人文攝影 50"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-051.jpg" loading="lazy" alt="街頭人文攝影 51"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-052.jpg" loading="lazy" alt="街頭人文攝影 52"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-053.jpg" loading="lazy" alt="街頭人文攝影 53"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-054.jpg" loading="lazy" alt="街頭人文攝影 54"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-055.jpg" loading="lazy" alt="街頭人文攝影 55"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-056.jpg" loading="lazy" alt="街頭人文攝影 56"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-057.jpg" loading="lazy" alt="街頭人文攝影 57"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-058.jpg" loading="lazy" alt="街頭人文攝影 58"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-059.jpg" loading="lazy" alt="街頭人文攝影 59"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-060.jpg" loading="lazy" alt="街頭人文攝影 60"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-061.jpg" loading="lazy" alt="街頭人文攝影 61"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-062.jpg" loading="lazy" alt="街頭人文攝影 62"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-063.jpg" loading="lazy" alt="街頭人文攝影 63"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-064.jpg" loading="lazy" alt="街頭人文攝影 64"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-065.jpg" loading="lazy" alt="街頭人文攝影 65"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-066.jpg" loading="lazy" alt="街頭人文攝影 66"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-067.jpg" loading="lazy" alt="街頭人文攝影 67"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-068.jpg" loading="lazy" alt="街頭人文攝影 68"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-069.jpg" loading="lazy" alt="街頭人文攝影 69"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-070.jpg" loading="lazy" alt="街頭人文攝影 70"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-071.jpg" loading="lazy" alt="街頭人文攝影 71"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-072.jpg" loading="lazy" alt="街頭人文攝影 72"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-073.jpg" loading="lazy" alt="街頭人文攝影 73"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-074.jpg" loading="lazy" alt="街頭人文攝影 74"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-075.jpg" loading="lazy" alt="街頭人文攝影 75"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-076.jpg" loading="lazy" alt="街頭人文攝影 76"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-077.jpg" loading="lazy" alt="街頭人文攝影 77"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-078.jpg" loading="lazy" alt="街頭人文攝影 78"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-079.jpg" loading="lazy" alt="街頭人文攝影 79"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-080.jpg" loading="lazy" alt="街頭人文攝影 80"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-081.jpg" loading="lazy" alt="街頭人文攝影 81"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-082.jpg" loading="lazy" alt="街頭人文攝影 82"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-083.jpg" loading="lazy" alt="街頭人文攝影 83"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-084.jpg" loading="lazy" alt="街頭人文攝影 84"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-085.jpg" loading="lazy" alt="街頭人文攝影 85"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-086.jpg" loading="lazy" alt="街頭人文攝影 86"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-087.jpg" loading="lazy" alt="街頭人文攝影 87"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-088.jpg" loading="lazy" alt="街頭人文攝影 88"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-089.jpg" loading="lazy" alt="街頭人文攝影 89"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-090.jpg" loading="lazy" alt="街頭人文攝影 90"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-091.jpg" loading="lazy" alt="街頭人文攝影 91"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-092.jpg" loading="lazy" alt="街頭人文攝影 92"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-093.jpg" loading="lazy" alt="街頭人文攝影 93"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-094.jpg" loading="lazy" alt="街頭人文攝影 94"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-095.jpg" loading="lazy" alt="街頭人文攝影 95"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-096.jpg" loading="lazy" alt="街頭人文攝影 96"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-097.jpg" loading="lazy" alt="街頭人文攝影 97"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-098.jpg" loading="lazy" alt="街頭人文攝影 98"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-099.jpg" loading="lazy" alt="街頭人文攝影 99"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-100.jpg" loading="lazy" alt="街頭人文攝影 100"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-101.jpg" loading="lazy" alt="街頭人文攝影 101"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-102.jpg" loading="lazy" alt="街頭人文攝影 102"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-103.jpg" loading="lazy" alt="街頭人文攝影 103"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-104.jpg" loading="lazy" alt="街頭人文攝影 104"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-105.jpg" loading="lazy" alt="街頭人文攝影 105"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-106.jpg" loading="lazy" alt="街頭人文攝影 106"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-107.jpg" loading="lazy" alt="街頭人文攝影 107"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-108.jpg" loading="lazy" alt="街頭人文攝影 108"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-109.jpg" loading="lazy" alt="街頭人文攝影 109"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-110.jpg" loading="lazy" alt="街頭人文攝影 110"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-111.jpg" loading="lazy" alt="街頭人文攝影 111"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-112.jpg" loading="lazy" alt="街頭人文攝影 112"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-113.jpg" loading="lazy" alt="街頭人文攝影 113"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-114.jpg" loading="lazy" alt="街頭人文攝影 114"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-115.jpg" loading="lazy" alt="街頭人文攝影 115"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-116.jpg" loading="lazy" alt="街頭人文攝影 116"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-117.jpg" loading="lazy" alt="街頭人文攝影 117"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-118.jpg" loading="lazy" alt="街頭人文攝影 118"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-119.jpg" loading="lazy" alt="街頭人文攝影 119"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-120.jpg" loading="lazy" alt="街頭人文攝影 120"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-121.jpg" loading="lazy" alt="街頭人文攝影 121"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-122.jpg" loading="lazy" alt="街頭人文攝影 122"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-123.jpg" loading="lazy" alt="街頭人文攝影 123"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-124.jpg" loading="lazy" alt="街頭人文攝影 124"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-125.jpg" loading="lazy" alt="街頭人文攝影 125"></div>
+      <div class="photo-item" data-category="street"><img src="photos/street-126.jpg" loading="lazy" alt="街頭人文攝影 126"></div>
+      <p class="empty-state" id="photoEmptyState">此分類暫無作品，敬請期待。</p>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3L15 15M15 3L3 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="lightbox-prev" id="lightboxPrev" aria-label="上一張">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 3L5 9L11 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="lightbox-next" id="lightboxNext" aria-label="下一張">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 3L13 9L7 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="">
+      <span class="lightbox-count" id="lightboxCount"></span>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <span>到底想怎樣 影像工作室 © 2026</span>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/zenyang_7965/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://youtube.com/channel/UCk30649cCB3riz1jc4-aFjQ?si=0Eomvvm382JhAcJU" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:zenyang7965@gmail.com">zenyang7965@gmail.com</a>
+    </div>
+  </footer>
+
+</div>
+</div>
+
+<script>
+
+  // subtle animated film grain
+  (function(){
+    const canvas = document.getElementById('grain');
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h;
+    function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+    function draw(){
+      const imgData = ctx.createImageData(w, h);
+      const buffer = new Uint32Array(imgData.data.buffer);
+      for(let i=0;i<buffer.length;i++){
+        const shade = Math.random()*255 | 0;
+        buffer[i] = (255<<24) | (shade<<16) | (shade<<8) | shade;
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+    draw();
+    if(!reduced){ setInterval(draw, 90); }
+  })();
+
+  // ---- nav / mobile menu ----
+  (function(){
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('mobileMenu');
+    const stage = document.getElementById('stage');
+    if(toggle && menu){
+      toggle.addEventListener('click', function(){
+        const open = menu.classList.toggle('open');
+        toggle.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(stage){ stage.classList.toggle('menu-open', open); }
+      });
+      menu.querySelectorAll('.mobile-link').forEach(function(l){
+        l.addEventListener('click', function(){
+          menu.classList.remove('open');
+          toggle.classList.remove('open');
+          if(stage){ stage.classList.remove('menu-open'); }
+        });
+      });
+    }
+  })();
+
+  // ---- responsive mobile/desktop layout (auto, based on real viewport) ----
+  (function(){
+    const html = document.documentElement;
+    function applyView(){
+      const isMobile = window.matchMedia('(max-width: 900px)').matches;
+      html.setAttribute('data-view', isMobile ? 'mobile' : 'desktop');
+      html.setAttribute('data-framed', 'false');
+    }
+    applyView();
+    window.addEventListener('resize', applyView);
+  })();
+
+
+  // ---- photography filter ----
+  (function(){
+    const tags = document.querySelectorAll('.filter-tag');
+    const items = document.querySelectorAll('.photo-item');
+    const emptyState = document.getElementById('photoEmptyState');
+    tags.forEach(function(tag){
+      tag.addEventListener('click', function(){
+        tags.forEach(function(t){ t.classList.remove('active'); });
+        tag.classList.add('active');
+        const filter = tag.dataset.filter;
+        let visibleCount = 0;
+        items.forEach(function(item){
+          const show = (filter === 'all') || (item.dataset.category === filter);
+          item.hidden = !show;
+          if(show) visibleCount++;
+        });
+        if(emptyState){ emptyState.classList.toggle('show', visibleCount === 0); }
+      });
+    });
+  })();
+
+  // ---- lightbox preview ----
+  (function(){
+    const grid = document.getElementById('photoGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCount = document.getElementById('lightboxCount');
+    const btnClose = document.getElementById('lightboxClose');
+    const btnPrev = document.getElementById('lightboxPrev');
+    const btnNext = document.getElementById('lightboxNext');
+    if(!grid || !lightbox) return;
+
+    let photos = [];
+    let currentIndex = 0;
+
+    function refreshPhotoList(){
+      photos = Array.prototype.slice.call(grid.querySelectorAll('.photo-item:not([hidden]) img'));
+    }
+
+    function openAt(index){
+      refreshPhotoList();
+      if(photos.length === 0) return;
+      currentIndex = (index + photos.length) % photos.length;
+      lightboxImg.src = photos[currentIndex].src;
+      lightboxImg.alt = photos[currentIndex].alt || '';
+      lightboxCount.textContent = (currentIndex + 1) + ' / ' + photos.length;
+      lightbox.classList.add('open');
+    }
+
+    function close(){
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    grid.addEventListener('click', function(e){
+      const item = e.target.closest('.photo-item');
+      if(!item) return;
+      const img = item.querySelector('img');
+      if(!img) return;
+      refreshPhotoList();
+      const idx = photos.indexOf(img);
+      if(idx > -1) openAt(idx);
+    });
+
+    btnClose.addEventListener('click', close);
+    btnNext.addEventListener('click', function(){ openAt(currentIndex + 1); });
+    btnPrev.addEventListener('click', function(){ openAt(currentIndex - 1); });
+    lightbox.addEventListener('click', function(e){
+      if(e.target === lightbox){ close(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(!lightbox.classList.contains('open')) return;
+      if(e.key === 'Escape') close();
+      if(e.key === 'ArrowRight') openAt(currentIndex + 1);
+      if(e.key === 'ArrowLeft') openAt(currentIndex - 1);
+    });
+  })();
+
+  // ---- discourage right-click saving of photos ----
+  (function(){
+    document.querySelectorAll('.photo-grid img, .lightbox img').forEach(function(img){
+      img.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+      img.setAttribute('draggable', 'false');
+    });
+  })();
+
+</script>
+
+</body>
+</html>
