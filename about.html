@@ -257,6 +257,30 @@
     font-size:clamp(14.5px,1.6vw,16px);
   }
 
+  .about-bullets{
+    list-style:none;
+    margin-top:16px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .about-bullets li{
+    position:relative;
+    padding-left:22px;
+    font-weight:300; line-height:1.9; opacity:0.9;
+    text-align:left;
+    font-size:clamp(14.5px,1.6vw,16px);
+  }
+  .about-bullets li::before{
+    content:'•';
+    position:absolute; left:0; top:0;
+    color:var(--crimson);
+  }
+  .about-bullets li b{
+    font-weight:600;
+    color:var(--ink);
+  }
+
   .service-list{
     display:grid;
     grid-template-columns:1fr;
@@ -343,11 +367,20 @@
     <div class="page-main">
       <span class="page-eyebrow">ABOUT</span>
       <h1 class="page-title">關於我們</h1>
-      <p class="page-lead">我們是一群熱愛影像的創作團隊。2026年我們決定將這個帶點幽默與個性的品牌正式推上線，把當初看似玩笑的「到底想怎樣」，變成了認真的品牌承諾。不論您腦海中的想法「到底想怎樣」，我們都有能力幫您實現。從腳本發想、鏡頭捕捉到剪輯後製，全心全意為您把關每個細節。</p>
 
-      <div class="about-heading">理念</div>
       <div class="about-block">
-        <p>很多時候做影片最難的，其實不是拍攝製作，而是怎麼把腦中的想法說清楚。我們不喜歡套用死板的公版流程，因為每個人的故事都該有自己的樣子。我們珍惜每一次的合作機會，耐心聆聽您的影像需求，結合我們的專業，把抽象的靈感一步步落實成精緻的畫面，從企劃發想到成片出爐，我們把每一個案子都當成自己的代表作，全心投入每個環節，陪您一起把想像變成最好的作品。</p>
+        <p>您好，我是團隊創辦人 Nick。</p>
+        <p>從 2016 年創立頻道開始，因為熱愛影像而拍攝各種有趣的內容，一方面記錄自己的成長，另一方面也希望能成為傳遞快樂的創作者。</p>
+        <p>2026 年，我們決定將這個帶點幽默與個性的品牌正式推上線，把當初看似玩笑的「到底想怎樣」，轉化為認真面向大眾的影像品牌。現在的我們由兩個核心組成：</p>
+        <ul class="about-bullets">
+          <li><b>網路創作者</b>：秉持初心，持續產出有趣的影像內容，傳遞快樂與能量。</li>
+          <li><b>專業影像接案</b>：無論您心中「到底想怎樣」呈現，我們都能和您一起實現。從腳本發想、鏡頭捕捉到剪輯後製，盡心盡力為您打造每個細節，完成您的想像。</li>
+        </ul>
+      </div>
+
+      <div class="about-heading">合作理念</div>
+      <div class="about-block">
+        <p>很多時候做影片最難的，其實不是拍攝製作，而是怎麼把腦中的想法說清楚。我們不喜歡套用死板的公版流程，因為每個人的故事都該有自己的樣子。我們珍惜每一次的合作機會，耐心聆聽您的影像需求，結合我們的專業，把抽象的靈感一步步落實成精緻的畫面。從企劃發想到成片出爐，我們把每一個案子都當成自己的代表作，全心投入每個環節，陪您一起把想像變成最好的影像作品。</p>
 
         <div class="about-links">
           <div class="about-link-item">
